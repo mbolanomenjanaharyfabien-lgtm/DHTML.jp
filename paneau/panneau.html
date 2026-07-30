@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Panneau Publicitaire Anime</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4">
+    <h2 class="page-title">Panneau Publicitaire (Rotation de Couches Superposées)</h2>
+
+    <div class="panneau-wrapper">
+        <div class="panneau-box">
+            <div class="couche-panneau" style="background-image: url('image1.jpg'); background-size: cover;"></div>
+            <div class="couche-panneau" style="background-image: url('image2.jpg'); background-size: cover; display: none;"></div>
+            <div class="couche-panneau" style="background-image: url('image4.jpg'); background-size: cover; display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const couches = document.querySelectorAll('.couche-panneau');
+        let index = 0;
+
+        setInterval(() => {
+            const current = couches[index];
+            index = (index + 1) % couches.length;
+            const next = couches[index];
+
+            current.style.transform = 'rotateY(90deg)';
+            current.style.opacity = '0';
+
+            setTimeout(() => {
+                current.style.display = 'none';
+                next.style.display = 'flex';
+                next.style.transform = 'rotateY(-90deg)';
+                next.style.opacity = '0';
+
+                setTimeout(() => {
+                    next.style.transform = 'rotateY(0deg)';
+                    next.style.opacity = '1';
+                }, 50);
+            }, 500);
+        }, 3000);
+    </script>
+</body>
+</html>

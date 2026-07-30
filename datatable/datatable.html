@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Datatable Produits</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="p-4">
+    <h2 class="page-title">Tableau des Produits (JQuery DataTables & Chart.js)</h2>
+
+    <table id="productTable" class="table table-striped table-bordered custom-table">
+        <thead>
+            <tr>
+                <th>Désignation</th>
+                <th>Quantité</th>
+                <th>Prix (Ar)</th>
+                <th>Montant (Ar)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Riz</td><td>10</td><td>4000</td><td>40000 Ar</td></tr>
+            <tr><td>Manioc</td><td>20</td><td>3000</td><td>60000 Ar</td></tr>
+            <tr><td>Sucre</td><td>50</td><td>1000</td><td>50000 Ar</td></tr>
+            <tr><td>Patate</td><td>40</td><td>500</td><td>20000 Ar</td></tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>TOTAL</th>
+                <th>120</th>
+                <th>-</th>
+                <th>170000 Ar</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Cartes statistiques -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <label>Prix moyen :</label>
+                <input type="text" id="prixMoyen" class="form-control fw-bold" readonly value="2125 Ar">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <label>Prix minimal :</label>
+                <input type="text" id="prixMinimal" class="form-control fw-bold" readonly value="500 Ar">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <label>Prix maximal :</label>
+                <input type="text" id="prixMaximal" class="form-control fw-bold" readonly value="4000 Ar">
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphe ChartJS -->
+    <div class="chart-box">
+        <h5 class="text-center mt-4">Histogramme des Prix</h5>
+        <canvas id="priceChart"></canvas>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#productTable').DataTable({
+                "language": { "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json" },
+                "pageLength": 10
+            });
+
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Prix Moyen', 'Prix Minimal', 'Prix Maximal'],
+                    datasets: [{
+                        label: 'Prix (Ar)',
+                        data: [2125, 500, 4000],
+                        backgroundColor: ['#3498db', '#2ecc71', '#e74c3c']
+                    }]
+                }
+            });
+        });
+    </script>
+</body>
+</html>

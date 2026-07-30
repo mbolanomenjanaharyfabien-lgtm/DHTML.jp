@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redimensionnement Image</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="image" class="page d-none">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+                Redimensionnement d'une image
+            </div>
+
+            <div class="card-body">
+
+                <div class="text-center">
+
+                    <img src="002.jpg" id="photo" width="300" height="250">
+
+                </div>
+
+                <br>
+
+                <label>Largeur :</label>
+
+                <input type="range" id="largeur" min="150" max="700" value="300" class="form-range"
+                    oninput="resizeImage()">
+
+                <p id="valLargeur">300 px</p>
+
+                <label>Hauteur :</label>
+
+                <input type="range" id="hauteur" min="150" max="500" value="250" class="form-range"
+                    oninput="resizeImage()">
+
+                <p id="valHauteur">250 px</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

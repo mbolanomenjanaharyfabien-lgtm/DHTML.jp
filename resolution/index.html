@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Méthode de Cramer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Résolution d'un système de 3 équations par la méthode de Cramer</h1>
+
+        <div class="equations">
+
+            <p>
+                <input type="number" id="a11">
+                X₁ +
+
+                <input type="number" id="a12">
+                X₂ +
+
+                <input type="number" id="a13">
+                X₃ =
+
+                <input type="number" id="b1">
+            </p>
+
+            <p>
+                <input type="number" id="a21">
+                X₁ +
+
+                <input type="number" id="a22">
+                X₂ +
+
+                <input type="number" id="a23">
+                X₃ =
+
+                <input type="number" id="b2">
+            </p>
+
+            <p>
+                <input type="number" id="a31">
+                X₁ +
+
+                <input type="number" id="a32">
+                X₂ +
+
+                <input type="number" id="a33">
+                X₃ =
+
+                <input type="number" id="b3">
+            </p>
+
+        </div>
+
+        <br>
+
+        <button onclick="resoudre()">RESOUDRE</button>
+
+        <div class="resultat">
+
+            <h2>Résultats</h2>
+
+            <p>Δ = <span id="delta"></span></p>
+
+            <p>Δ₁ = <span id="delta1"></span></p>
+
+            <p>Δ₂ = <span id="delta2"></span></p>
+
+            <p>Δ₃ = <span id="delta3"></span></p>
+
+            <hr>
+
+            <p>X₁ = <span id="x1"></span></p>
+
+            <p>X₂ = <span id="x2"></span></p>
+
+            <p>X₃ = <span id="x3"></span></p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
